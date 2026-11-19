@@ -98,9 +98,13 @@ public class Main {
         emprunt3.retour();
         System.out.println(emprunt3);
         System.out.println(emprunt3.jourRetard());
+        try {
+            emprunt3.retour();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());;
+        }
 
-
-
+        System.out.println(emprunt3.jourRetard());
 
     }
 }
