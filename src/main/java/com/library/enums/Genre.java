@@ -1,12 +1,12 @@
 package main.java.com.library.enums;
 
 public enum Genre {
-    ROMAN("ROMAN"),
-    SCIENCE_FICTION("SCIENCE_FICTION"),
-    HISTOIRE("HISTOIRE"),
-    BIOGRAPHIE("BIOGRAPHIE"),
-    POESIE("POESIE"),
-    DOCUMENTAIRE("DOCUMENTAIRE");
+    ROMAN("description ROMAN"),
+    SCIENCE_FICTION("description SCIENCE_FICTION"),
+    HISTOIRE("description HISTOIRE"),
+    BIOGRAPHIE("description BIOGRAPHIE"),
+    POESIE("description POESIE"),
+    DOCUMENTAIRE("description DOCUMENTAIRE");
 
     private final String description;
 
