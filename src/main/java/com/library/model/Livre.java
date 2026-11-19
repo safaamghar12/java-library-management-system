@@ -66,8 +66,8 @@ public class Livre {
         return disponibe;
     }
 
-    public void setdisponibe(boolean isdisponibe) {
-        this.disponibe = isdisponibe;
+    public void setdisponibe(boolean disponibe) {
+        this.disponibe = disponibe;
     }
 
     @Override

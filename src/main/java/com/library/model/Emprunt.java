@@ -3,7 +3,7 @@ package main.java.com.library.model;
 import main.java.com.library.enums.StatutEmprunt;
 
 import java.time.LocalDate;
-import java.time.Period;
+import java.time.temporal.ChronoUnit;
 
 public class Emprunt {
 
@@ -12,18 +12,26 @@ public class Emprunt {
     private Membre membre;
     private final LocalDate dateEmprunt,
             dateRetourPrevue;
-    private LocalDate dateRetourReelle=null;
+    private LocalDate dateRetourReelle;
     private StatutEmprunt statut;
 
     public Emprunt(int id, Livre livre,
                    Membre membre,
                    LocalDate dateEmprunt) {
+
+        if (!livre.isdisponibe()) {
+            throw new IllegalStateException(
+                    "Ce livre n'est pas disponible."
+            );
+        }
         this.id = id;
         this.livre = livre;
         this.membre = membre;
         this.dateEmprunt = dateEmprunt;
         this.dateRetourPrevue =dateEmprunt.plusDays(14) ;
+        this.dateRetourReelle=null;
         this.statut=StatutEmprunt.EN_COURS;
+        this.livre.setdisponibe(false);
     }
 
     public int getId() {
@@ -34,16 +42,8 @@ public class Emprunt {
         return livre;
     }
 
-    public void setLivre(Livre livre) {
-        this.livre = livre;
-    }
-
     public Membre getMembre() {
         return membre;
-    }
-
-    public void setMembre(Membre membre) {
-        this.membre = membre;
     }
 
     public LocalDate getDateEmprunt() {
@@ -60,32 +60,70 @@ public class Emprunt {
 
     public void setDateRetourReelle(LocalDate dateRetourReelle) {
         this.dateRetourReelle = dateRetourReelle;
+        this.livre.setdisponibe(true);
     }
 
     public StatutEmprunt getStatut() {
+        actualiserStatut();
         return statut;
     }
 
-    public void setStatut(StatutEmprunt statut) {
-        this.statut = statut;
+    public long jourRetard(){
+        LocalDate dateReference;
+
+        if (dateRetourReelle != null) {
+            dateReference = dateRetourReelle;
+        } else {
+            dateReference = LocalDate.now();
+        }
+
+        if (!dateReference.isAfter(dateRetourPrevue)) {
+            return 0;
+        }
+
+        return ChronoUnit.DAYS.between(
+                dateRetourPrevue,
+                dateReference
+        );
     }
 
-//    public int jourRetard(){
-//        Period period;
-//        int intDay=period.getDays(dateRetourReelle,dateRetourPrevue);
-//        return intDay;
-//    }
+    private void actualiserStatut() {
+
+        if (dateRetourReelle != null) {
+            this.statut = StatutEmprunt.RETOURNE;
+        }
+        else if (LocalDate.now().isAfter(dateRetourPrevue)) {
+            this.statut = StatutEmprunt.RETARDE;
+        }
+        else {
+            this.statut = StatutEmprunt.EN_COURS;
+        }
+    }
+
+    public void retour() {
+        if (dateRetourReelle != null) {
+            throw new IllegalStateException(
+                    "Ce livre a déjà été retourné."
+            );
+        }
+
+        this.dateRetourReelle = LocalDate.now();
+        this.statut = StatutEmprunt.RETOURNE;
+
+        this.livre.setdisponibe(true);
+    }
+
 
     @Override
     public String toString() {
         return "Emprunt{" +
                 "id=" + id +
-                ", livre=" + livre +
-                ", membre=" + membre +
+                ", livre=" + livre.getTitre() +
+                ", membre=" + membre.getNom() +" "+membre.getPrenom() +
                 ", dateEmprunt=" + dateEmprunt +
                 ", dateRetourPrevue=" + dateRetourPrevue +
                 ", dateRetourReelle=" + dateRetourReelle +
-                ", statut=" + statut +
+                ", statut=" + getStatut() +
                 '}';
     }
 
