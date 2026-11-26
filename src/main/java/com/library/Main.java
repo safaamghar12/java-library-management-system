@@ -17,8 +17,7 @@ public class Main {
                 "Effective Java",
                 "Joshua Bloch",
                 Genre.DOCUMENTAIRE,
-                2018,
-                true
+                2018
         );
 
         Livre livre2 = new Livre(
@@ -26,8 +25,7 @@ public class Main {
                 "Head First Java",
                 "Kathy Sierra",
                 Genre.DOCUMENTAIRE,
-                2005,
-                true
+                2005
         );
 
         Livre livre3 = new Livre(
@@ -35,8 +33,7 @@ public class Main {
                 "L'Etranger",
                 "Albert Camus",
                 Genre.ROMAN,
-                1942,
-                true
+                1942
         );
 
         // ===== DATA DES MEMBRES =====
@@ -82,29 +79,36 @@ public class Main {
 
         // ===== 4. AFFICHAGE DES EMPRUNTS =====
 
-        System.out.println("===== LISTE DES EMPRUNTS =====");
+
+        System.out.println("===== LISTE DES LIVRES =====");
 
         System.out.println(livre1);
         System.out.println(livre2);
         System.out.println(livre3);
 
+        System.out.println("===== LISTE DES EMPRUNTS =====");
+
         System.out.println(emprunt1);
         System.out.println(emprunt2);
         System.out.println(emprunt3);
 
-        System.out.println(emprunt2.jourRetard());
+        System.out.println("jour retard emprunt 2 : " +emprunt2.jourRetard());
         emprunt2.retour();
         System.out.println(emprunt2);
         emprunt3.retour();
         System.out.println(emprunt3);
-        System.out.println(emprunt3.jourRetard());
+        System.out.println("jour retard emprunt 3 : " + emprunt3.jourRetard());
         try {
             emprunt3.retour();
         } catch (Exception e) {
             System.out.println(e.getMessage());;
         }
 
-        System.out.println(emprunt3.jourRetard());
+        System.out.println("jour retard emprunt 3 : " + emprunt3.jourRetard());
+
+        System.out.println(livre1);
+        System.out.println(livre2);
+        System.out.println(livre3);
 
     }
 }

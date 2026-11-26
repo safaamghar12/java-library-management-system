@@ -18,14 +18,13 @@ public class Livre implements Empruntable {
                  String titre,
                  String auteur,
                  Genre genre,
-                 int anneePublication,
-                 boolean disponibe) {
+                 int anneePublication) {
         this.ISBN = ISBN;
         this.titre = titre;
         this.auteur = auteur;
         this.genre = genre;
         this.anneePublication = anneePublication;
-        this.disponibe = disponibe;
+        this.disponibe =true;
     }
 
     public String getISBN() {
