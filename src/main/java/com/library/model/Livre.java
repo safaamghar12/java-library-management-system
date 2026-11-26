@@ -1,10 +1,12 @@
 package main.java.com.library.model;
 
 import main.java.com.library.enums.Genre;
+import main.java.com.library.interfaces.Empruntable;
 
 import java.util.Objects;
 
-public class Livre {
+public class Livre implements Empruntable {
+
     private final String ISBN;
     private String titre;
     private String auteur;
@@ -92,5 +94,30 @@ public class Livre {
     @Override
     public int hashCode() {
         return ISBN.hashCode();
+    }
+
+    @Override
+    public boolean estDisponible() {
+        return isdisponibe();
+    }
+
+    @Override
+    public void emprunter() {
+
+        if(isdisponibe()){
+            setdisponibe(false);
+        } else {
+            System.out.println("Ce livre est déjà emprunté !");
+        }
+    }
+
+    @Override
+    public void retourner() {
+        if(!isdisponibe()){
+            setdisponibe(true);
+        }else {
+            System.out.println("Ce livre est déjà disponible !");
+        }
+
     }
 }

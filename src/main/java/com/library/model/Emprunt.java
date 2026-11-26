@@ -19,11 +19,6 @@ public class Emprunt {
                    Membre membre,
                    LocalDate dateEmprunt) {
 
-        if (!livre.isdisponibe()) {
-            throw new IllegalStateException(
-                    "Ce livre n'est pas disponible."
-            );
-        }
         this.id = id;
         this.livre = livre;
         this.membre = membre;
@@ -31,7 +26,21 @@ public class Emprunt {
         this.dateRetourPrevue =dateEmprunt.plusDays(14) ;
         this.dateRetourReelle=null;
         this.statut=StatutEmprunt.EN_COURS;
-        this.livre.setdisponibe(false);
+        this.livre.emprunter();
+    }
+    public Emprunt(int id,
+                   Livre livre,
+                   Membre membre
+                   )
+    {
+        this.id = id;
+        this.livre = livre;
+        this.membre = membre;
+        this.dateEmprunt = LocalDate.now();
+        this.dateRetourPrevue =dateEmprunt.plusDays(14) ;
+        this.dateRetourReelle=null;
+        this.statut=StatutEmprunt.EN_COURS;
+        this.livre.emprunter();
     }
 
     public int getId() {
@@ -109,8 +118,7 @@ public class Emprunt {
 
         this.dateRetourReelle = LocalDate.now();
         this.statut = StatutEmprunt.RETOURNE;
-
-        this.livre.setdisponibe(true);
+        this.livre.retourner();
     }
 
 
