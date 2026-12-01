@@ -2,10 +2,11 @@ package main.java.com.library.model;
 
 import main.java.com.library.enums.Genre;
 import main.java.com.library.interfaces.Empruntable;
+import main.java.com.library.interfaces.Recherchable;
 
 import java.util.Objects;
 
-public class Livre implements Empruntable {
+public class Livre implements Empruntable, Recherchable {
 
     private final String ISBN;
     private String titre;
@@ -118,5 +119,11 @@ public class Livre implements Empruntable {
             System.out.println("Ce livre est déjà disponible !");
         }
 
+    }
+
+    @Override
+    public boolean correspondA(String critere) {
+        return titre.equalsIgnoreCase(critere)
+                || auteur.equalsIgnoreCase(critere);
     }
 }

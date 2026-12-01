@@ -1,9 +1,11 @@
 package main.java.com.library.model;
 
+import main.java.com.library.interfaces.Recherchable;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
-public class Membre {
+public class Membre implements Recherchable {
 
     private final int numMembre;
     private String nom, prenom;
@@ -75,5 +77,12 @@ public class Membre {
     @Override
     public int hashCode() {
         return Objects.hashCode(numMembre);
+    }
+
+    @Override
+    public boolean correspondA(String critere) {
+        return nom.equalsIgnoreCase(critere)
+                || prenom.equalsIgnoreCase(critere)
+                || email.equalsIgnoreCase(critere);
     }
 }
