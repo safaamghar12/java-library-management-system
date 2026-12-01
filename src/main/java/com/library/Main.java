@@ -7,6 +7,8 @@ import main.java.com.library.model.Livre;
 import main.java.com.library.model.Membre;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -36,6 +38,11 @@ public class Main {
                 1942
         );
 
+        List<Livre> livres = new ArrayList<>();
+        livres.add(livre1);
+        livres.add(livre2);
+        livres.add(livre3);
+
         // ===== DATA DES MEMBRES =====
 
         Membre membre1 = new Membre(
@@ -53,6 +60,9 @@ public class Main {
                 "youssef@gmail.com",
                 LocalDate.now()
         );
+        List<Membre> membres = new ArrayList<>();
+        membres.add(membre1);
+        membres.add(membre2);
 
         // =====  DATA DES EMPRUNTS =====
 
@@ -77,14 +87,24 @@ public class Main {
                 LocalDate.now().minusDays(5)
         );
 
-        // ===== 4. AFFICHAGE DES EMPRUNTS =====
 
+        // ===== AFFICHAGE DES LIVRES =====
 
         System.out.println("===== LISTE DES LIVRES =====");
 
-        System.out.println(livre1);
-        System.out.println(livre2);
-        System.out.println(livre3);
+        for(Livre livre: livres){
+            System.out.println(livre);
+        }
+
+        // ===== AFFICHAGE DES MEMBRES =====
+
+        System.out.println("===== LISTE DES MEMBRES =====");
+
+        for(Membre membre: membres){
+            System.out.println(membre);
+        }
+
+        // ===== AFFICHAGE DES EMPRUNTS =====
 
         System.out.println("===== LISTE DES EMPRUNTS =====");
 

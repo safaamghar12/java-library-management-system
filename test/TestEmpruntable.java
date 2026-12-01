@@ -1,4 +1,6 @@
 import main.java.com.library.enums.Genre;
+import main.java.com.library.exceptions.LivreIndisponibleException;
+import main.java.com.library.exceptions.LivreNonTrouveException;
 import main.java.com.library.model.Livre;
 
 public class TestEmpruntable {
@@ -19,12 +21,21 @@ public class TestEmpruntable {
 
         // Test 2 : Premier emprunt
         System.out.println("\nTest 2 : Premier emprunt");
-        livre.emprunter();
+        try {
+            livre.emprunter();
+        }catch (LivreIndisponibleException e){
+            System.out.println("Erreur : " + e.getMessage());
+        }
         System.out.println("Disponible : " + livre.estDisponible());
 
         // Test 3 : Deuxième emprunt
         System.out.println("\nTest 3 : Deuxième emprunt");
-        livre.emprunter();
+        try {
+            livre.emprunter();
+        }catch (LivreIndisponibleException e){
+            System.out.println("Erreur : " + e.getMessage());
+        }
+
         System.out.println("Disponible : " + livre.estDisponible());
 
         // Test 4 : Retour du livre

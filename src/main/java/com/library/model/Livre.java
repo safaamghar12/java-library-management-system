@@ -1,6 +1,7 @@
 package main.java.com.library.model;
 
 import main.java.com.library.enums.Genre;
+import main.java.com.library.exceptions.LivreIndisponibleException;
 import main.java.com.library.interfaces.Empruntable;
 import main.java.com.library.interfaces.Recherchable;
 
@@ -102,12 +103,12 @@ public class Livre implements Empruntable, Recherchable {
     }
 
     @Override
-    public void emprunter() {
+    public void emprunter() throws LivreIndisponibleException {
 
         if(isdisponibe()){
             setdisponibe(false);
         } else {
-            System.out.println("Ce livre est déjà emprunté !");
+            throw new LivreIndisponibleException(  "Le livre " + getTitre() + " n'est pas disponible.");
         }
     }
 
