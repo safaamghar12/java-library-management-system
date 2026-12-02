@@ -85,4 +85,9 @@ public class Membre implements Recherchable {
                 || prenom.equalsIgnoreCase(critere)
                 || email.equalsIgnoreCase(critere);
     }
+
+    public boolean correspondA(int critere) {
+        return numMembre == critere;
+    }
+
 }

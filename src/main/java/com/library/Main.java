@@ -5,6 +5,7 @@ import main.java.com.library.enums.Genre;
 import main.java.com.library.model.Emprunt;
 import main.java.com.library.model.Livre;
 import main.java.com.library.model.Membre;
+import main.java.com.library.service.Bibliotheque;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+
+        Bibliotheque bibliotheque = new Bibliotheque();
 
         // =====  DATA DES LIVRES =====
         Livre livre1 = new Livre(
@@ -38,10 +41,18 @@ public class Main {
                 1942
         );
 
-        List<Livre> livres = new ArrayList<>();
-        livres.add(livre1);
-        livres.add(livre2);
-        livres.add(livre3);
+        // Ajouter des livres
+        bibliotheque.ajouterLivre(livre1);
+        bibliotheque.ajouterLivre(livre2);
+        bibliotheque.ajouterLivre(livre3);
+
+        // ===== AFFICHAGE DES LIVRES =====
+
+        System.out.println("===== LISTE DES LIVRES =====");
+
+        for(Livre livre: bibliotheque.getLivres()){
+            System.out.println(livre);
+        }
 
         // ===== DATA DES MEMBRES =====
 
@@ -60,9 +71,16 @@ public class Main {
                 "youssef@gmail.com",
                 LocalDate.now()
         );
-        List<Membre> membres = new ArrayList<>();
-        membres.add(membre1);
-        membres.add(membre2);
+       bibliotheque.ajouterMembre(membre2);
+       bibliotheque.ajouterMembre(membre2);
+
+        // ===== AFFICHAGE DES MEMBRES =====
+
+        System.out.println("===== LISTE DES MEMBRES =====");
+
+        for(Membre membre: bibliotheque.getMembres()){
+            System.out.println(membre);
+        }
 
         // =====  DATA DES EMPRUNTS =====
 
@@ -86,23 +104,6 @@ public class Main {
                 membre1,
                 LocalDate.now().minusDays(5)
         );
-
-
-        // ===== AFFICHAGE DES LIVRES =====
-
-        System.out.println("===== LISTE DES LIVRES =====");
-
-        for(Livre livre: livres){
-            System.out.println(livre);
-        }
-
-        // ===== AFFICHAGE DES MEMBRES =====
-
-        System.out.println("===== LISTE DES MEMBRES =====");
-
-        for(Membre membre: membres){
-            System.out.println(membre);
-        }
 
         // ===== AFFICHAGE DES EMPRUNTS =====
 
